@@ -1,0 +1,229 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #d0e7ff, #f0f7ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #333;
+}
+#container {
+    background: white;
+    padding: 25px 35px;
+    border-radius: 24px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    text-align: center;
+    max-width: 900px;
+    width: 90%;
+}
+
+.title {
+    color: #0078d7;
+    font-weight: 600;
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+#camera-container {
+    position: relative;
+    width: 640px;
+    max-width: 100%;
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(0, 120, 215, 0.35);
+    background: #000;
+}
+
+#videoElement {
+    width: 100%;
+    display: block;
+    transform: scaleX(-1); /* Mirror effect */
+}
+
+/* Overlay with progress */
+#overlay {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 12px 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(5px);
+    display: none;
+}
+
+#progress {
+    width: 100%;
+    height: 6px;
+    background: #e0e9f5;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+#progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0078d7, #00a8ff);
+    transition: width 0.3s ease-out;
+}
+
+#progress-text {
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* Emotion display */
+#emotion-display {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.emotion-large {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.emotion-icon {
+    font-size: 64px;
+    transition: transform 0.3s ease;
+}
+
+.emotion-text h2 {
+    margin: 0 0 5px 0;
+    color: #555;
+    font-size: 1.2em;
+}
+
+.emotion-label {
+    font-size: 36px;
+    color: #0078d7;
+    text-transform: capitalize;
+    font-weight: 600;
+}
+
+/* Controls */
+.controls {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.control-btn {
+    padding: 12px 25px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #0078d7;
+    color: white;
+    font-weight: 500;
+}
+
+.control-btn:hover {
+    background: #0056b3;
+    transform: translateY(-1px);
+}
+
+.control-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.status-message {
+    margin-top: 10px;
+    color: #666;
+    font-size: 0.9em;
+}
+
+/* Confidence meter styles */
+.confidence-meter {
+    width: 100%;
+    height: 8px;
+    background: #eee;
+    border-radius: 4px;
+    margin-top: 1rem;
+    overflow: hidden;
+}
+.confidence-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #27ae60, #4a90e2);
+    transition: width 0.4s ease;
+}
+
+/* Animation for emotion updates */
+@keyframes emotionUpdate {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.emotion-update {
+    animation: emotionUpdate 0.3s ease-in-out;
+}
+
+.feedback-message {
+  font-size: 16px;
+  margin-top: 10px;
+  color: #555;
+}
+#history {
+  margin-top: 30px;
+  text-align: left;
+}
+
+/* Facial Features styles */
+.facial-features {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.facial-features h3 {
+    color: #0078d7;
+    margin: 0 0 15px 0;
+    font-size: 1.2em;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    text-align: left;
+}
+
+.feature {
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+}
+
+.feature-label {
+    color: #666;
+    font-size: 0.9em;
+    margin-right: 8px;
+}
+
+.feature-value {
+    color: #333;
+    font-weight: 500;
+}

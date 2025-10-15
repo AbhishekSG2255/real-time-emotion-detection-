@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepFace Real-Time Emotion Detection</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div id="container">
+        <h1 class="title">🎥 DeepFace Emotion Detector</h1>
+        <div id="camera-container">
+            <video id="videoElement" autoplay playsinline muted></video>
+            <canvas id="canvas" width="640" height="480" style="display:none;"></canvas>
+            <div id="overlay">
+                <div id="progress">
+                    <div id="progress-fill"></div>
+                </div>
+                <p id="progress-text">Detecting Emotion...</p>
+            </div>
+        </div>
+        <div id="emotion-display"> 
+            <div class="emotion-large">
+                <div class="emotion-icon" id="emotion-icon">🙂</div>
+                <div class="emotion-text">
+                    <h2>Current Emotion</h2>
+                    <div class="emotion-label" id="emotion-label">Analyzing...</div>
+                </div>
+            </div>
+            <div class="status-message" id="status">Waiting for camera...</div>
+            <div class="confidence-meter">
+                <div class="confidence-fill" id="confidence-fill" style="width:0%"></div>
+            </div>
+        </div>
+        <div class="controls">
+            <button id="start-btn" class="control-btn">Start Camera</button>
+            <button id="stop-btn" class="control-btn" disabled>Stop Camera</button>
+        </div>
+    </div>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
+
